@@ -1,0 +1,1318 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>From PRD to Prototype — Yichang Li</title>
+    <meta
+      name="description"
+      content="Explore a fictional banking demo and see how Yichang Li designed AI workflows for product teams."
+    />
+    <style>
+      @import url("https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&display=swap");
+      * {
+        box-sizing: border-box;
+      }
+      [hidden] {
+        display: none !important;
+      }
+      body {
+        margin: 0;
+        background: #f5f5f5;
+        color: #171717;
+        font:
+          16px/1.6 Geist,
+          Arial,
+          sans-serif;
+        --ink: #074f49;
+        --mint: #dff5ec;
+        --line: #dbe3e1;
+      }
+      main {
+        width: min(100% - 36px, 832px);
+        margin: auto;
+        padding: 92px 0;
+      }
+      h1,
+      h2,
+      blockquote {
+        letter-spacing: -0.035em;
+        line-height: 1.1;
+        margin: 0;
+      }
+      h1 {
+        font-size: clamp(36px, 5vw, 60px);
+        font-weight: 800;
+      }
+      h2 {
+        font-size: clamp(30px, 4vw, 42px);
+        max-width: 730px;
+        margin: 10px 0 24px;
+      }
+      section {
+        margin-top: 82px;
+        scroll-margin: 32px;
+        outline: none;
+      }
+      p {
+        font-size: 19px;
+        line-height: 1.68;
+        color: #494949;
+        max-width: 745px;
+      }
+      header p {
+        font-size: clamp(19px, 2vw, 24px);
+        line-height: 1.56;
+        max-width: none;
+        margin: 16px 0 24px;
+      }
+      strong {
+        color: #191919;
+      }
+      blockquote {
+        font-size: clamp(23px, 3vw, 32px);
+        line-height: 1.33;
+        font-weight: 600;
+        border-left: 4px solid #2f9b82;
+        padding-left: 24px;
+        margin: 36px 0;
+      }
+      aside {
+        font-size: 14px;
+        line-height: 1.55;
+        color: #595959;
+        margin: 14px 0;
+      }
+      nav,
+      .topline,
+      .bankhead,
+      footer,
+      .sample,
+      .choices,
+      #chips,
+      #fields {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+      nav {
+        margin: 0 0 36px;
+      }
+      button,
+      select,
+      input,
+      a,
+      .primary {
+        font:
+          500 14px/1.4 Geist,
+          Arial,
+          sans-serif;
+        color: inherit;
+      }
+      a,
+      button,
+      .primary {
+        display: inline-block;
+        text-decoration: none;
+        cursor: pointer;
+        border: none;
+        padding: 11px 17px;
+        background: white;
+        border-radius: 40px;
+      }
+      a,
+      button {
+        transition:
+          box-shadow 0.2s,
+          background 0.2s;
+      }
+      a:hover,
+      button:hover,
+      select:hover {
+        box-shadow: inset 0 0 0 1px #7c9890;
+      }
+      :focus-visible {
+        outline: 3px solid #1563c0;
+        outline-offset: 3px;
+      }
+      .back {
+        position: fixed;
+        top: 80px;
+        left: max(16px, 50vw - 550px);
+        box-shadow: 0 2px 9px #0001;
+        z-index: 4;
+      }
+      .primary,
+      .choices button[aria-pressed="true"],
+      button[aria-pressed="true"] {
+        background: var(--ink);
+        color: white;
+      }
+      nav .primary {
+        background: #161616;
+      }
+      .hero {
+        position: relative;
+        aspect-ratio: 2.15;
+        isolation: isolate;
+        overflow: hidden;
+        background:
+          radial-gradient(ellipse at 85% 120%, #b6ffcf, transparent 65%),
+          linear-gradient(140deg, #04282f, #0f746b);
+        border-radius: 24px;
+      }
+      .hero:before {
+        content: "";
+        position: absolute;
+        inset: -80%;
+        background: repeating-radial-gradient(
+          ellipse at 50% 100%,
+          transparent 0 13px,
+          #ffffff20 14px,
+          transparent 15px
+        );
+        transform: rotate(-24deg);
+      }
+      .mock {
+        width: 78%;
+        position: absolute;
+        left: 19%;
+        top: 16%;
+        transform: rotate(-5deg);
+        filter: drop-shadow(0 16px 26px #00372f55);
+      }
+      .note,
+      .pointer {
+        position: absolute;
+        box-shadow: 0 12px 36px #021e232b;
+      }
+      .note {
+        left: 5%;
+        top: 10%;
+        transform: rotate(3deg);
+        font-size: clamp(14px, 2.5vw, 23px);
+        background: white;
+        width: 32%;
+        padding: 2.6%;
+        border-radius: 16px;
+        font-weight: 600;
+        letter-spacing: -0.03em;
+        line-height: 1.18;
+      }
+      small {
+        display: block;
+        font-size: 12px;
+        font-weight: 650;
+        letter-spacing: 0.075em;
+        text-transform: uppercase;
+        color: var(--ink);
+      }
+      .note small {
+        margin-bottom: 10px;
+        font-size: 0.53em;
+      }
+      .pointer {
+        top: 53%;
+        left: 66%;
+        padding: 1% 2%;
+        font-size: clamp(11px, 1.8vw, 16px);
+        border-radius: 0 18px 18px 18px;
+        background: #063d38;
+        color: #fff;
+      }
+      .panel,
+      .stage {
+        background: #e6efec;
+        color: #153735;
+        padding: 28px;
+        border-radius: 24px;
+        margin: 30px 0 0;
+      }
+      .panel p {
+        font-size: 16px;
+        color: inherit;
+      }
+      .stage {
+        scroll-margin: 18px;
+      }
+      .topline,
+      .bankhead,
+      footer {
+        justify-content: space-between;
+      }
+      .topline button:not(.primary):not([aria-pressed="true"]),
+      .panel > a,
+      button.launch {
+        background: transparent;
+        text-decoration: underline;
+        text-underline-offset: 4px;
+        padding-inline: 0;
+      }
+      .choices {
+        margin: 16px 0;
+        gap: 6px;
+      }
+      .choices button {
+        flex: 1;
+        padding: 12px 6px;
+      }
+      #caption,
+      #reason,
+      #summary,
+      #response {
+        display: block;
+        font-size: 15px;
+        margin-top: 14px;
+      }
+      #reason,
+      #summary {
+        border-top: 1px solid #b6cec7;
+        padding-top: 14px;
+      }
+      .bank {
+        padding: 22px 26px;
+        border-radius: 17px;
+        background: white;
+        margin: 16px 0;
+        font-size: 14px;
+        box-shadow: 0 4px 18px #154e3810;
+        font-variant-numeric: tabular-nums;
+      }
+      .bankhead {
+        font-size: 21px;
+        letter-spacing: -0.035em;
+        font-weight: 600;
+        margin: 8px 0 16px;
+      }
+      .bankhead span {
+        font-size: 13px;
+        letter-spacing: 0;
+        color: var(--ink);
+      }
+      .sample {
+        margin: 16px 0;
+      }
+      .chip,
+      #chips button,
+      .chipish {
+        background: var(--mint);
+        color: var(--ink);
+        padding: 7px 12px;
+        border-radius: 20px;
+        display: inline-block;
+        font-size: 13px;
+      }
+      .chipish {
+        background: #f2f5f4;
+      }
+      select,
+      input[type="search"] {
+        max-width: 100%;
+        padding: 10px 9px;
+        border: 1px solid #cbd8d4;
+        border-radius: 9px;
+        background: white;
+      }
+      label {
+        font-size: 13px;
+        font-weight: 600;
+      }
+      label select {
+        display: block;
+        width: 100%;
+        margin-top: 4px;
+      }
+      input {
+        accent-color: var(--ink);
+      }
+      #fields {
+        align-items: end;
+        margin: 10px 0;
+      }
+      #fields label {
+        flex: 1;
+      }
+      #query {
+        width: 100%;
+      }
+      #open {
+        display: none;
+      }
+      #chips {
+        gap: 5px;
+      }
+      #chips button:last-child {
+        background: none;
+        text-decoration: underline;
+      }
+      #count,
+      .day {
+        font-size: 12px;
+        font-weight: 600;
+        color: #51655e;
+        margin-top: 10px;
+      }
+      .row {
+        display: grid;
+        grid-template-columns: 1fr auto auto;
+        align-items: center;
+        gap: 18px;
+        padding: 11px 0;
+        border-bottom: 1px solid #edf0ee;
+        font-size: 14px;
+      }
+      .row b {
+        font-weight: 550;
+      }
+      .row em {
+        display: block;
+        font-style: normal;
+        font-size: 12px;
+        color: #546b65;
+      }
+      .row strong {
+        min-width: 100px;
+        text-align: right;
+        font-size: 14px;
+      }
+      .row i {
+        font-size: 12px;
+        font-style: normal;
+        background: #eef6f3;
+        color: #176654;
+        padding: 3px 9px;
+        border-radius: 12px;
+      }
+      .row .pending {
+        color: #854b0d;
+        background: #fff2d9;
+      }
+      .flat .row {
+        grid-template-columns: 60px 1fr auto auto;
+      }
+      .showmark .highlight {
+        outline: 2px dashed #ba5408;
+        outline-offset: 3px;
+      }
+      .bubble {
+        max-width: 85%;
+        background: white;
+        padding: 14px 18px;
+        border-radius: 16px 16px 16px 3px;
+        margin-top: 15px;
+      }
+      .right {
+        margin-left: auto;
+        background: var(--ink);
+        color: white;
+        border-radius: 16px 16px 3px 16px;
+      }
+      hr {
+        border: 0;
+        border-top: 1px solid #becfca;
+        margin: 22px 0;
+      }
+      summary {
+        cursor: pointer;
+        font-weight: 600;
+      }
+      footer {
+        margin-top: 60px;
+      }
+      footer a:last-child {
+        background: #171717;
+        color: #fff;
+      }
+      @media (max-width: 1090px) {
+        .back {
+          position: absolute;
+          top: 20px;
+          left: max(18px, 50vw - 416px);
+        }
+      }
+      @media (max-width: 700px) {
+        main {
+          padding-top: 86px;
+        }
+        section {
+          margin-top: 56px;
+        }
+        p {
+          font-size: 17px;
+        }
+        nav {
+          gap: 6px;
+        }
+        nav a {
+          padding: 11px 12px;
+          font-size: 13px;
+        }
+        .hero {
+          aspect-ratio: 1.4;
+        }
+        .mock {
+          width: 96%;
+          left: 5%;
+          top: 28%;
+        }
+        .note {
+          width: 42%;
+          padding: 4%;
+          top: 6%;
+          border-radius: 10px;
+        }
+        .pointer {
+          top: 61%;
+          left: 63%;
+        }
+        .stage,
+        .panel {
+          padding: 14px;
+          border-radius: 16px;
+        }
+        .stage {
+          margin-inline: -10px;
+        }
+        .bank {
+          padding: 12px;
+        }
+        .bankhead {
+          font-size: 17px;
+        }
+        .choices {
+          display: grid;
+          grid-template-columns: 1fr 1fr;
+        }
+        .row {
+          gap: 4px;
+          font-size: 13px;
+        }
+        .row strong {
+          min-width: 0;
+          font-size: 13px;
+        }
+        .row i {
+          font-size: 10px;
+          padding: 3px 5px;
+        }
+        .flat .row {
+          grid-template-columns: 1fr auto auto;
+        }
+        .flat time {
+          grid-column: 1/-1;
+          font-size: 12px;
+        }
+        #fields {
+          display: none;
+        }
+        #open {
+          display: inline-block;
+          background: var(--mint);
+          margin: 10px 0;
+        }
+        #fields.open {
+          display: grid;
+          grid-template-columns: 1fr;
+          border: 1px solid var(--line);
+          padding: 14px;
+          border-radius: 12px;
+        }
+        input[type="search"],
+        select {
+          font-size: 16px;
+        }
+        .topline button {
+          padding: 10px;
+          font-size: 13px;
+        }
+        small {
+          font-size: 10px;
+        }
+        .bubble {
+          max-width: 98%;
+        }
+        footer a {
+          font-size: 13px;
+          padding: 10px;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        * {
+          transition: none !important;
+        }
+      }
+      .mock {
+        top: 30%;
+        width: 76%;
+        left: 19%;
+      }
+      .note {
+        top: 6%;
+        width: 38%;
+        padding: 2% 2.5%;
+        font-size: clamp(14px, 2.3vw, 20px);
+        transform: rotate(-2deg);
+      }
+      .pointer {
+        top: 70%;
+        left: 63%;
+      }
+      @media (max-width: 700px) {
+        .mock {
+          width: 98%;
+          top: 38%;
+          left: 4%;
+        }
+        .note {
+          width: 58%;
+          padding: 3%;
+          top: 5%;
+        }
+        .pointer {
+          top: 80%;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <a class="back" href="/#/">← &nbsp; Back</a>
+    <main>
+      <header>
+        <h1>From PRD to Prototype</h1>
+        <p>
+          I designed and built parts of an AI workflow that turns product
+          requirements into editable Figma designs and interactive HTML
+          prototypes. The hardest decision was figuring out how much of an
+          existing product the agent should be allowed to change.
+        </p>
+        <nav>
+          <a class="primary" href="#compare">Compare designs ↓</a
+          ><a href="#workflow">How it works ↓</a>
+        </nav>
+        <div class="hero" aria-hidden="true">
+          <div class="mock">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 530 300">
+              <rect
+                x="4"
+                y="6"
+                width="510"
+                height="290"
+                rx="20"
+                fill="#ffffff44"
+              />
+              <rect
+                x="12"
+                y="14"
+                width="494"
+                height="280"
+                rx="16"
+                fill="white"
+              />
+              <g font-family="Arial,sans-serif" fill="#123337">
+                <text x="40" y="62" font-size="23" font-weight="bold">
+                  Everyday account
+                </text>
+                <text x="328" y="60" font-size="13">↓ Download statement</text>
+                <path stroke="#deebe6" d="M40 82H480M40 156H480M40 220H480" />
+                <g fill="#dff6ec">
+                  <rect x="40" y="100" width="104" height="34" rx="17" />
+                  <rect x="152" y="100" width="135" height="34" rx="17" />
+                  <rect x="295" y="100" width="102" height="34" rx="17" />
+                </g>
+                <g font-size="14">
+                  <text x="58" y="122">1–7 Jun ×</text>
+                  <text x="167" y="122">Card payment ×</text>
+                  <text x="310" y="122">Pending ×</text>
+                  <text x="421" y="122">Clear all</text>
+                </g>
+                <g font-size="17">
+                  <text x="40" y="195">Orchard Café</text>
+                  <text x="396" y="195">−S$8.40</text>
+                  <text x="40" y="256">Hilltop Cycles</text>
+                  <text x="396" y="256">−S$36.00</text>
+                </g>
+              </g>
+            </svg>
+          </div>
+          <div class="note">
+            <small>✦ &nbsp; Product brief</small>Add filters to transaction
+            history.
+          </div>
+          <div class="pointer">↖ &nbsp; New filters</div>
+        </div>
+        <aside>
+          Fictional banking demo · Prepared examples, no live AI. I created this
+          example to illustrate my work in fintech without using internal
+          screens or customer data.
+        </aside>
+      </header>
+      <section tabindex="-1" id="overview">
+        <h2>Project overview</h2>
+        <p>
+          <strong>Role</strong> · Product Designer<br /><strong>Focus</strong> ·
+          Agent behaviour, interaction design, design systems and prototyping<br /><strong
+            >Users</strong
+          >
+          · Product designers and product managers
+        </p>
+        <p>
+          Designers were spending time correcting AI-generated interfaces.
+          Engineers were getting custom versions of components we already
+          maintained. We were also trying to make our design system easier for
+          teams to adopt. I saw a common problem. The people using AI had to
+          keep supplying design knowledge that we had already documented
+          elsewhere.
+        </p>
+        <p>
+          I built our Storybook component reference, connected it to AI tools
+          through the Model Context Protocol (MCP), and built the skill that
+          composes editable designs in Figma. I wrote component guidance,
+          defined configuration options and evaluation criteria, and led
+          adoption and training. I worked with teammates on design tokens and
+          the Figma-to-code workflow.
+        </p>
+        <p>
+          Together, we were building a way for people to hand off a first draft
+          and come back to something they could discuss, edit or test.
+        </p>
+      </section>
+      <section tabindex="-1" id="compare">
+        <small>01 / 07</small>
+        <h2>One small change, three different designs</h2>
+        <p>Imagine a product manager gives you this brief for a banking app.</p>
+        <blockquote>
+          Add filters to the Everyday account’s transaction history. Let people
+          narrow the list by transaction type, status and date range. Show
+          what’s applied and make it easy to clear everything.
+        </blockquote>
+        <p>
+          Take a look at the original screen. The customer is already in the
+          right account. They can search transactions, scan the list by day and
+          download a statement. How much of that screen would you expect to
+          change?
+        </p>
+        <div class="stage" id="play" tabindex="-1">
+          <div class="topline">
+            <small>Interactive walkthrough</small
+            ><button id="reset">Reset demo ↺</button>
+          </div>
+          <div id="modes" class="choices">
+            <button>Original</button><button>Brief only</button
+            ><button>+ Design system</button><button>+ Existing screen</button>
+          </div>
+          <div id="caption" aria-live="polite"></div>
+          <div class="bank">
+            <div class="bankhead">
+              <b>Everyday account</b><span id="download"></span>
+            </div>
+            <div id="preview"></div>
+            <form id="filters" hidden>
+              <input
+                type="search"
+                id="query"
+                aria-label="Search transactions"
+                placeholder="Search transactions"
+              />
+              <button id="open" type="button">Filters</button>
+              <div id="fields">
+                <label
+                  >Date<select id="date">
+                    <option>Last 30 days</option>
+                    <option>1–7 Jun</option>
+                    <option>8–12 Jun</option>
+                  </select></label
+                >
+                <label
+                  >Type<select id="type">
+                    <option>All types</option>
+                    <option>Card payment</option>
+                    <option>Deposit</option>
+                    <option>Transfer</option>
+                  </select></label
+                >
+                <label
+                  >Status<select id="status">
+                    <option>All statuses</option>
+                    <option>Pending</option>
+                    <option>Completed</option>
+                  </select></label
+                >
+                <button class="primary" type="submit">Apply filters</button>
+              </div>
+              <div id="chips"></div>
+            </form>
+            <div id="count" role="status"></div>
+            <div id="rows"></div>
+          </div>
+          <div class="topline">
+            <button id="mark" aria-pressed="false">Show changes</button
+            ><button class="primary" id="next">Next draft →</button>
+          </div>
+          <div id="reason" hidden></div>
+        </div>
+        <noscript
+          >The first draft duplicates the date control. The second moves
+          Download statement into a menu. The third preserves the daily groups
+          and adds filters beside the date. Enable JavaScript to try
+          filtering.</noscript
+        >
+        <aside>
+          All three drafts were constructed for this walkthrough. The first two
+          are previews. In the third, try finding pending card payments from 1–7
+          June.
+        </aside>
+      </section>
+      <section tabindex="-1" id="workflow">
+        <small>02 / 07</small>
+        <h2>What the agent needed to know</h2>
+        <p>
+          I started with a practical question. If a designer already knows which
+          component to use, where do they look to see how it works?
+        </p>
+        <p>
+          Storybook gave us a place to bring working examples, component options
+          and documentation together. It also made it easier to prototype app
+          experiences in a browser. I connected that reference to the agent and
+          wrote usage guidance that both the design and HTML workflows could
+          read.
+        </p>
+        <p>
+          A button is a good example of the gap I was trying to close. A
+          component library can tell an agent that a primary button exists. The
+          designer still has to explain which action deserves that emphasis.
+        </p>
+        <p>
+          In the banking example, <strong>Apply filters</strong> commits the
+          selection. <strong>Clear all</strong> removes it. Giving both actions
+          equal visual weight makes it easier to lose a selection someone just
+          spent time building.
+        </p>
+        <p>
+          I wanted that decision to be available wherever the interface was
+          being created. Keeping one set of written rules also gave us one place
+          to update the guidance when it changed.
+        </p>
+        <details class="panel">
+          <summary>Why does button hierarchy matter?</summary>
+          <div class="sample">
+            <span class="primary">Clear all</span
+            ><span class="primary">Apply filters</span>
+          </div>
+          <p>Two equally prominent actions compete.</p>
+          <div class="sample">
+            <span>Clear all</span><span class="primary">Apply filters</span>
+          </div>
+          <p>
+            Give the action that commits the selection the strongest emphasis.
+          </p>
+        </details>
+      </section>
+      <section tabindex="-1" id="outputs">
+        <small>03 / 07</small>
+        <h2>One brief, two ways to use the result</h2>
+        <p>
+          I separated the work of understanding a product requirements document
+          (PRD) from the work of drawing screens.
+        </p>
+        <p>
+          The planning step extracts requirements, checks for references,
+          identifies the screens involved and proposes a layout using available
+          templates. From there, the workflow can produce an editable design, a
+          browser prototype or both.
+        </p>
+        <p>
+          For the banking brief, I’d want the plan to cover the original list,
+          an open filter panel, filtered results and an empty state. That last
+          state matters. A customer who sees no results needs to know whether
+          the account is empty or the filters are too narrow.
+        </p>
+        <p>
+          <strong>For a designer</strong>, I’d show those states together in
+          Figma so the team can compare the hierarchy and check how the design
+          holds up when the list disappears.
+        </p>
+        <p>
+          <strong>For a product manager</strong>, I’d put the same states into a
+          clickable prototype and ask someone to find a pending payment.
+          Watching where they look first can settle a discussion about whether
+          the status filter is easy to find.
+        </p>
+        <div class="panel">
+          <small>Prepared design frames</small>
+          <div class="choices" id="frames">
+            <button>All activity</button><button>Filters open</button
+            ><button>Two matches</button><button>Empty state</button>
+          </div>
+          <div id="frame" class="bank" aria-live="polite"></div>
+          <button class="launch">Try the prototype ↑</button>
+        </div>
+      </section>
+      <section tabindex="-1" id="wait">
+        <small>04 / 07</small>
+        <h2>Designing around the wait</h2>
+        <p>
+          The workflow was too slow for the kind of back-and-forth designers
+          wanted. Retrieving documentation, building editable layers and
+          checking the result all took time.
+        </p>
+        <p>
+          That changed how I thought about the experience. If someone starts a
+          task before a meeting, what do they need to decide before they walk
+          away? What’s important enough to interrupt them?
+        </p>
+        <p>
+          I put choices about the deliverable up front. Designers could request
+          a browser prototype, choose how many layouts to explore and specify
+          the screen sizes they needed. Requiring approval at every intermediate
+          step would have defeated the point of handing the task off.
+        </p>
+        <p>
+          When the agent needed input, the workflow could pause. The platform
+          already supported chat notifications and replies, so a designer could
+          answer a question from chat and get a message when the work was ready.
+        </p>
+        <p>
+          That made it possible to step away. The wait was still a problem for
+          anyone who needed an answer during a design discussion.
+        </p>
+        <div id="setup" class="panel">
+          <small>Illustrative configuration</small>
+          <div class="sample">
+            <label
+              >Layouts
+              <select id="layouts">
+                <option>One</option>
+                <option>Two</option>
+                <option>Three</option>
+              </select></label
+            ><label
+              >Screen sizes
+              <select id="screens">
+                <option>Desktop</option>
+                <option>Mobile</option>
+                <option>Desktop and mobile</option>
+              </select></label
+            ><label
+              ><input id="html" type="checkbox" checked /> HTML prototype</label
+            >
+          </div>
+          <output id="summary"></output
+          ><a href="#handoff">See an example handoff ↓</a>
+        </div>
+      </section>
+      <section tabindex="-1" id="handoff">
+        <small>05 / 07</small>
+        <h2>When to ask instead of guessing</h2>
+        <p>
+          Two screens can look almost identical and serve different purposes. In
+          a banking app, a card’s activity and an account’s transaction history
+          might both show the same purchase. Only one includes the salary
+          payment that arrived that morning.
+        </p>
+        <p>
+          I defined a boundary for the agent. A named screen gives it a
+          reference to work from. If the brief leaves the screen unspecified,
+          visual similarity alone is too little evidence to choose one.
+        </p>
+        <div class="panel">
+          <small>Sample conversation</small>
+          <div class="bubble right">
+            Add a status filter to recent activity.
+          </div>
+          <div class="bubble">
+            Which screen should I update? Account history includes deposits and
+            transfers. Card activity only shows card transactions.
+          </div>
+          <div class="choices" id="answer">
+            <button>Account history</button><button>Card activity</button>
+          </div>
+          <div id="response" aria-live="polite"></div>
+        </div>
+        <p>
+          That answer changes which transactions people can see. It’s worth
+          interrupting the designer for.
+        </p>
+      </section>
+      <section tabindex="-1" id="checks">
+        <small>06 / 07</small>
+        <h2>A design can pass every check and still be wrong</h2>
+        <p>
+          I defined criteria for component reuse, typography, layout and
+          styling. The generation step received those rules up front. A separate
+          agent reviewed the result and could correct violations.
+        </p>
+        <p>
+          In the fictional filter panel, the review might flag two primary
+          buttons, a custom date field and a hardcoded gap between controls.
+          Those are specific issues with clear fixes.
+        </p>
+        <p>
+          Now go back to the second draft. The table uses approved components.
+          The spacing follows the grid. The statement action is a valid menu
+          item.
+          <strong
+            >Which check would catch the fact that nobody asked us to move
+            it?</strong
+          >
+        </p>
+        <p>
+          That question changed what we wanted to give the agent. Alongside
+          design system guidance, our team began exploring a reference library
+          of existing screens. I wanted the agent to see both the current
+          experience and the standards for new work.
+        </p>
+        <p>
+          My default was to preserve the parts outside the request and apply
+          current standards to new elements. If a conflict would materially
+          change an existing flow, the designer should decide whether to expand
+          the scope.
+        </p>
+        <div class="panel">
+          <small>Illustrative review</small>
+          <div id="audit" aria-live="polite"></div>
+          <div class="sample">
+            <button class="primary" id="correct">Show corrections</button
+            ><button id="restore">Compare with original</button>
+          </div>
+        </div>
+      </section>
+      <section tabindex="-1" id="measure">
+        <small>07 / 07</small>
+        <h2>What I’d measure next</h2>
+        <p>
+          A completed generation tells me that the workflow ran. It tells me
+          very little about whether the result was worth waiting for.
+        </p>
+        <p>
+          For a designer, I’d measure the hands-on time between opening a draft
+          and feeling ready to discuss it with a product manager. I’d also count
+          how often they had to restore something the agent changed outside the
+          brief.
+        </p>
+        <p>
+          For a product manager, I’d ask whether someone could complete the
+          intended task in the prototype without an explanation. In this
+          example, could they find the pending payment and get back to the full
+          list?
+        </p>
+        <p>
+          Those are the questions I’d use to evaluate the next version. They’re
+          also the reason I’d keep the original screen beside the generated one
+          during review.
+        </p>
+        <button class="launch">Try the customer task ↑</button>
+      </section>
+      <section tabindex="-1" id="closing">
+        <h2>What I took away</h2>
+        <p>
+          When I started, I was focused on teaching an agent how to use our
+          components. The most useful design rule I came away with was about
+          restraint.
+        </p>
+        <div class="panel">
+          <small>Original</small>
+          <div class="bankhead">
+            Everyday account<span>↓ Download statement</span>
+          </div>
+          <hr />
+          <small>Revised</small>
+          <div class="bankhead">
+            Everyday account<span>↓ Download statement</span>
+          </div>
+          <div class="sample">
+            <span>Last 30 days ⌄</span><span class="chip">Type ⌄</span
+            ><span class="chip">Status ⌄</span>
+          </div>
+        </div>
+        <blockquote>
+          If someone asks for a filter, they should be able to recognise the
+          rest of the page.
+        </blockquote>
+        <footer>
+          <a href="#compare">Compare again ↑</a
+          ><a href="/#/case-studies/ai-spot">AI Defect Reporting →</a>
+        </footer>
+      </section>
+    </main>
+    <script>
+      const $ = (id) => document.getElementById(id);
+      const records = [
+        [10, "Canal Books", "Card payment", "Pending", "−S$26.00"],
+        [7, "Orchard Café", "Card payment", "Pending", "−S$8.40"],
+        [7, "Bluebird Market", "Card payment", "Completed", "−S$41.80"],
+        [5, "Transfer to Alex", "Transfer", "Pending", "−S$120.00"],
+        [3, "Hilltop Cycles", "Card payment", "Pending", "−S$36.00"],
+        [1, "June salary", "Deposit", "Completed", "+S$4,200.00"],
+      ];
+      function list(items, flat = false) {
+        if (!items.length) return "<p>No transactions match these filters.</p>";
+        return items
+          .map(([day, name, type, status, sum], i) => {
+            const date = flat
+              ? "<time>" + day + " Jun</time>"
+              : items[i - 1]?.[0] === day
+                ? ""
+                : '<div class="day">' + day + " June</div>";
+            return (
+              (flat ? "" : date) +
+              '<div class="row">' +
+              (flat ? date : "") +
+              "<b>" +
+              name +
+              "<em>" +
+              type +
+              '</em></b><i class="' +
+              status.toLowerCase() +
+              '">' +
+              status +
+              "</i><strong>" +
+              sum +
+              "</strong></div>"
+            );
+          })
+          .join("");
+      }
+      function buttons(id, cb) {
+        const group = [...$(id).querySelectorAll("button")];
+        function choose(index) {
+          group.forEach((el, i) =>
+            el.setAttribute("aria-pressed", i === index),
+          );
+          cb(index);
+        }
+        group.forEach((el, i) => (el.onclick = () => choose(i)));
+        return choose;
+      }
+      const captions = [
+        "Start here. Notice the date control, daily groups and Download statement action.",
+        "All three filters are present. Which of the two date controls sets the range?",
+        "The components follow the rules, but the daily groups have disappeared. Where did Download statement go?",
+        "Try it. Find pending card payments from 1–7 June, then clear the filters.",
+      ];
+      const reasons = [
+        "The original page already has a date selector.",
+        "The draft added a second date field beside the existing one.",
+        "The statement action moved into More, outside the scope of the request.",
+        "Type and status join the existing date control. The account and statement action stay in place.",
+      ];
+      let mode = 0,
+        selected = [0, 0, 0];
+      const fields = ["date", "type", "status"].map($);
+      function sheet(open) {
+        $("fields").classList.toggle("open", open);
+        $("open").setAttribute("aria-expanded", open);
+        $("open").textContent = open
+          ? "Close filters"
+          : "Filters (" + selected.filter(Boolean).length + ")";
+      }
+      function sync() {
+        fields.forEach((el, i) => (el.selectedIndex = selected[i]));
+        sheet(false);
+      }
+      function refresh() {
+        const live = mode === 3;
+        const [date, type, status] = selected;
+        const q = $("query").value.toLowerCase().trim();
+        const matches = live
+          ? records.filter(
+              ([d, n, t, s]) =>
+                (!date || (date === 1 ? d <= 7 : d >= 8)) &&
+                (!type || fields[1].options[type].text === t) &&
+                (!status || fields[2].options[status].text === s) &&
+                n.toLowerCase().includes(q),
+            )
+          : records;
+        $("rows").className = mode === 2 ? "flat" : "";
+        $("rows").innerHTML = list(matches, mode === 2);
+        const done =
+          live &&
+          date === 1 &&
+          type === 1 &&
+          status === 1 &&
+          matches.length === 2;
+        $("count").textContent =
+          matches.length +
+          " transaction" +
+          (matches.length === 1 ? "" : "s") +
+          (done
+            ? " · Task complete! Clear all to return to the full list."
+            : "");
+        $("chips").replaceChildren();
+        selected.forEach((choice, i) => {
+          if (!choice) return;
+          const chip = document.createElement("button");
+          chip.type = "button";
+          chip.textContent = fields[i].options[choice].text + " ×";
+          chip.setAttribute(
+            "aria-label",
+            "Remove " + fields[i].options[choice].text,
+          );
+          chip.onclick = () => {
+            selected[i] = 0;
+            sync();
+            refresh();
+            $("chips").querySelector("button").focus();
+          };
+          $("chips").append(chip);
+        });
+        const clear = document.createElement("button");
+        clear.type = "button";
+        clear.textContent = "Clear all";
+        clear.onclick = () => {
+          selected = [0, 0, 0];
+          sync();
+          refresh();
+          $("query").focus();
+        };
+        $("chips").append(clear);
+        if (q && !matches.length)
+          $("rows").innerHTML +=
+            '<button type="button" id="clearSearch">Clear search</button>';
+        if ($("clearSearch"))
+          $("clearSearch").onclick = () => {
+            $("query").value = "";
+            refresh();
+            $("query").focus();
+          };
+      }
+      function highlight(show) {
+        $("play").classList.toggle("showmark", show);
+        $("reason").hidden = !show;
+        $("mark").textContent = show ? "Hide changes" : "Show changes";
+        $("mark").setAttribute("aria-pressed", show);
+      }
+      const choose = buttons("modes", (i) => {
+        mode = i;
+        $("caption").textContent = captions[i];
+        $("reason").textContent = reasons[i];
+        $("download").textContent =
+          i === 2 ? "More •••" : "↓ Download statement";
+        $("download").className = i === 2 ? "highlight" : "";
+        $("preview").hidden = i === 3;
+        $("preview").innerHTML =
+          '<small>Static preview</small><div class="sample"><span class="chipish">⌕ Search transactions</span><span class="chipish highlight">Last 30 days ⌄</span>' +
+          (i === 1
+            ? '<span class="chipish highlight">Start – End ⌄</span>'
+            : "") +
+          (i
+            ? '<span class="chipish">Type ⌄</span><span class="chipish">Status ⌄</span>'
+            : "") +
+          "</div>";
+        $("filters").hidden = i !== 3;
+        $("fields").classList.add("highlight");
+        $("open").classList.add("highlight");
+        $("next").textContent = [
+          "Next draft →",
+          "Next draft →",
+          "Try filters →",
+          "View original",
+        ][i];
+        sync();
+        refresh();
+      });
+      function reveal(i) {
+        choose(i);
+        $("play").focus({ preventScroll: true });
+        $("play").scrollIntoView();
+      }
+      $("next").onclick = () => reveal((mode + 1) % 4);
+      $("mark").onclick = () => highlight($("reason").hidden);
+      $("reset").onclick = () => {
+        $("filters").reset();
+        selected = [0, 0, 0];
+        highlight(false);
+        choose(0);
+      };
+      $("open").onclick = () => sheet(!$("fields").classList.contains("open"));
+      $("filters").onsubmit = (e) => {
+        e.preventDefault();
+        selected = fields.map((el) => el.selectedIndex);
+        sync();
+        refresh();
+        if ($("open").offsetWidth) $("open").focus();
+      };
+      $("query").oninput = refresh;
+      choose(0);
+      document
+        .querySelectorAll(".launch")
+        .forEach((el) => (el.onclick = () => reveal(3)));
+      buttons("frames", (i) => {
+        $("frame").innerHTML =
+          '<b>Everyday account</b><div class="sample">' +
+          [
+            "Last 30 days",
+            'Date ⌄ &nbsp; Type ⌄ &nbsp; Status ⌄ &nbsp; <span class="primary">Apply filters</span>',
+            "1–7 Jun · Card payment · Pending",
+            "Deposit · Pending",
+          ][i] +
+          "</div>" +
+          list([records, records.slice(0, 1), [records[1], records[4]], []][i]);
+      })(0);
+      function configure() {
+        const n = $("layouts").value;
+        $("summary").textContent =
+          n +
+          " layout" +
+          (n === "One" ? "" : "s") +
+          " for " +
+          $("screens").value.toLowerCase() +
+          ($("html").checked ? ", with an HTML prototype." : ", design only.");
+      }
+      $("setup").onchange = configure;
+      configure();
+      buttons("answer", (i) => {
+        $("response").innerHTML =
+          '<div class="bubble right">' +
+          (i ? "Use card activity." : "Use Everyday account history.") +
+          '</div><div class="bank"><b>' +
+          (i
+            ? "Card activity · 4 payments"
+            : "Everyday account · 6 transactions") +
+          "</b>" +
+          list(i ? records.filter((r) => r[2] === "Card payment") : records) +
+          '</div><button id="again">Choose again</button>';
+        $("again").onclick = () => {
+          $("response").replaceChildren();
+          $("answer")
+            .querySelectorAll("button")
+            .forEach((b) => b.setAttribute("aria-pressed", false));
+          $("answer").firstElementChild.focus();
+        };
+      });
+      let fixed = false;
+      function audit() {
+        $("audit").innerHTML =
+          '<div class="bank"><div class="bankhead">Everyday account<span>More •••</span></div>' +
+          (fixed
+            ? '<span class="chip">Last 30 days ⌄</span>'
+            : '<span class="chipish">Custom dates</span>') +
+          '<div class="sample" style="gap:' +
+          (fixed ? 16 : 13) +
+          'px"><span class="' +
+          (fixed ? "" : "primary") +
+          '">Clear all</span><span class="primary">Apply filters</span></div></div>' +
+          (fixed
+            ? "✓ One primary action · Standard date picker · 16 px spacing token. The statement action is still hidden under More."
+            : "Two primary actions · Custom date field · Hardcoded 13 px gap.");
+        $("correct").textContent = fixed
+          ? "Undo corrections"
+          : "Show corrections";
+      }
+      $("correct").onclick = () => {
+        fixed = !fixed;
+        audit();
+      };
+      $("restore").onclick = () => {
+        reveal(0);
+        highlight(false);
+      };
+      audit();
+      if (location.protocol === "file:") {
+        document.querySelector(".back").href = "https://yichang93.github.io/";
+        document.querySelector("footer a:last-child").href =
+          "https://yichang93.github.io/#/case-studies/ai-spot";
+      }
+    </script>
+  </body>
+</html>
