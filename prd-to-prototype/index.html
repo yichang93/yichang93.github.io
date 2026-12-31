@@ -426,18 +426,67 @@
       input {
         accent-color: var(--ink);
       }
+
       #fields {
-        align-items: end;
-        margin: 10px 0;
+        margin: 12px 0;
+        gap: 8px;
       }
-      #fields label {
-        flex: 1;
+      #fields .pill {
+        position: relative;
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        min-height: 38px;
+        border-radius: 999px;
+        padding: 0 12px;
+        background: var(--mint);
+        color: var(--ink);
+        font:
+          500 13px/1.4 Geist,
+          sans-serif;
+      }
+      #fields .search-pill {
+        background: #f2f5f4;
+      }
+      #fields .pill:focus-within {
+        outline: 3px solid #1563c0;
+        outline-offset: 2px;
+      }
+      #fields .pill:has(select:enabled):hover {
+        box-shadow: inset 0 0 0 1px #7c9890;
+      }
+      #fields select {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        margin: 0;
+        opacity: 0;
+        cursor: pointer;
+      }
+      #fields select:disabled {
+        cursor: default;
       }
       #query {
-        width: 100%;
+        width: 138px;
+        padding: 0;
+        border: 0;
+        background: transparent;
+        outline: none;
+        font: inherit;
+        color: inherit;
+        opacity: 1;
       }
-      #open {
-        display: none;
+      #query::placeholder {
+        color: inherit;
+        opacity: 1;
+      }
+      #fields .primary {
+        padding: 10px 16px;
+        font-size: 13px;
+      }
+      #chips:not(:empty) {
+        margin-bottom: 12px;
       }
       #chips {
         gap: 5px;
@@ -587,20 +636,8 @@
           grid-column: 1/-1;
           font-size: 12px;
         }
-        #fields {
-          display: none;
-        }
-        #open {
-          display: inline-block;
-          background: var(--mint);
-          margin: 10px 0;
-        }
-        #fields.open {
-          display: grid;
-          grid-template-columns: 1fr;
-          border: 1px solid var(--line);
-          padding: 14px;
-          border-radius: 12px;
+        #fields .pill {
+          min-height: 42px;
         }
         input[type="search"],
         select {
@@ -695,7 +732,126 @@
         height: 14px;
       }
       @media (prefers-reduced-motion: no-preference) and (min-height: 200px) {
-        section.pending:not(:focus-within) {opacity:0}
+        section.pending:not(:focus-within) {
+          opacity: 0;
+        }
+      }
+
+      #sources {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 6px;
+        font-size: 12px;
+        font-weight: 600;
+        margin-bottom: 14px;
+      }
+      #sources span {
+        padding: 4px 9px;
+        border-radius: 7px;
+      }
+      .provided {
+        background: #c4e5db;
+        color: #094e45;
+      }
+      .missing {
+        border: 1px dashed #98afa8;
+        color: #4e625c;
+      }
+      #headline {
+        display: block;
+        font-size: 19px;
+        letter-spacing: -0.025em;
+        line-height: 1.25;
+        color: var(--ink);
+      }
+      #caption {
+        margin: 5px 0 0;
+        font-size: 14px;
+      }
+      #play[data-mode="1"] #headline,
+      #play[data-mode="2"] #headline {
+        color: #94420c;
+      }
+      #play[data-mode="1"] #fields .pill:nth-child(n + 3) {
+        background: white;
+        border: 1px solid #b2becb;
+        color: #3c475b;
+        border-radius: 6px;
+      }
+      #play[data-mode="1"] #duplicate {
+        margin-left: 4px;
+      }
+      #play[data-mode="2"] #download {
+        background: #edf3f2;
+        border-radius: 18px;
+        padding: 4px 12px;
+      }
+      #play.showmark[data-mode="3"] .highlight {
+        outline: 1.5px dashed #15816f;
+        outline-offset: 2px;
+      }
+      #fields .pill.active,
+      .sample .active {
+        background: #07554d;
+        color: white;
+      }
+      #fields .pill.active:before {
+        content: "✓";
+        font-weight: bold;
+      }
+      #fields .pill:focus-within {
+        box-shadow:
+          0 0 0 3px white,
+          0 0 0 6px #2968bf !important;
+      }
+      #chips {
+        font-size: 13px;
+        color: #16544d;
+      }
+      #chips button:last-child {
+        font-weight: 600;
+      }
+      #count {
+        font-size: 13px;
+        color: var(--ink);
+      }
+      .tablehead {
+        display: grid;
+        grid-template-columns: 60px 1fr auto 100px;
+        gap: 18px;
+        background: #edf3f2;
+        padding: 8px 0;
+        margin-top: 12px;
+        font-size: 12px;
+        font-weight: 600;
+      }
+      .tablehead span:last-child {
+        text-align: right;
+      }
+      .showmark .tablehead {
+        background: #ffedd6;
+        color: #834106;
+      }
+      @media (max-width: 700px) {
+        .tablehead {
+          display: none;
+        }
+        .showmark .flat time {
+          background: #ffedd6;
+          color: #834106;
+          padding: 3px 6px;
+        }
+        #sources {
+          font-size: 11px;
+          gap: 4px;
+        }
+        #sources span {
+          padding: 3px 5px;
+        }
+        #fields {
+          row-gap: 11px;
+        }
       }
     </style>
   </head>
@@ -768,12 +924,7 @@
     <main>
       <header>
         <h1>From PRD to Prototype</h1>
-        <p>
-          I designed and built parts of an AI workflow that turns product
-          requirements into editable Figma designs and interactive HTML
-          prototypes. The hardest decision was figuring out how much of an
-          existing product the agent should be allowed to change.
-        </p>
+        <p>An AI workflow that turns product requirements into Figma designs and HTML prototypes, using our brand guidelines and design system by default.</p>
         <nav>
           <a class="primary" href="#compare"
             >Compare designs
@@ -917,11 +1068,7 @@
             New filters
           </div>
         </div>
-        <aside>
-          Fictional banking demo · Prepared examples, no live AI. I created this
-          example to illustrate my work in fintech without using internal
-          screens or customer data.
-        </aside>
+        <aside>Fictional banking demo with prepared examples. No live AI, internal screens or customer data.</aside>
       </header>
       <section tabindex="-1" id="overview">
         <h2>Project Overview</h2>
@@ -944,44 +1091,18 @@
             </div>
           </dl>
           <div>
-            <p>
-              Designers were spending time correcting AI-generated interfaces.
-              Engineers were getting custom versions of components we already
-              maintained. We were also trying to make our design system easier
-              for teams to adopt. I saw a common problem. The people using AI
-              had to keep supplying design knowledge that we had already
-              documented elsewhere.
-            </p>
-            <p>
-              I built our Storybook component reference, connected it to AI
-              tools through the Model Context Protocol (MCP), and built the
-              skill that composes editable designs in Figma. I wrote component
-              guidance, defined configuration options and evaluation criteria,
-              and led adoption and training. I worked with teammates on design
-              tokens and the Figma-to-code workflow.
-            </p>
-            <p>
-              Together, we were building a way for people to hand off a first
-              draft and come back to something they could discuss, edit or test.
-            </p>
+            <p>Designers were correcting inconsistent AI-generated screens, while engineers were replacing custom code with components we already had. The agent needed access to the same examples and guidance our teams used.</p>
+            <p>By connecting the Storybook library I built to AI tools via MCP, I enabled the agent to reuse our components in interactive HTML prototypes that follow our design guidelines and closely resemble the live product.</p>
+            <p>For editable Figma designs, I built a separate skill. My role also covered component guidelines, agent behaviour, evaluation criteria and team training. Design tokens and the Figma-to-code workflow were shared efforts.</p>
           </div>
         </div>
       </section>
       <section tabindex="-1" id="compare">
         <small>01 / 07</small>
-        <h2>One small change, three different designs</h2>
-        <p>Imagine a product manager gives you this brief for a banking app.</p>
-        <blockquote>
-          Add filters to the Everyday account’s transaction history. Let people
-          narrow the list by transaction type, status and date range. Show
-          what’s applied and make it easy to clear everything.
-        </blockquote>
-        <p>
-          Take a look at the original screen. The customer is already in the
-          right account. They can search transactions, scan the list by day and
-          download a statement. How much of that screen would you expect to
-          change?
-        </p>
+        <h2>One brief, three designs</h2>
+        
+        <blockquote>Let customers filter transactions by date, type and status. Show active filters and make them easy to clear.</blockquote>
+        <p>The original screen already has a date picker. Compare what each draft changes as the agent gets more context.</p>
         <div class="stage" id="play" tabindex="-1">
           <div class="topline">
             <small>Interactive walkthrough</small
@@ -1004,44 +1125,99 @@
             <button>Original</button><button>Brief only</button
             ><button>+ Design system</button><button>+ Existing screen</button>
           </div>
-          <div id="caption" aria-live="polite"></div>
+          <div id="context">
+            <div id="sources" aria-label="Context supplied to the agent"></div>
+            <strong id="headline"></strong>
+            <div id="caption" aria-live="polite"></div>
+          </div>
           <div class="bank">
             <div class="bankhead">
               <b>Everyday account</b><span id="download"></span>
             </div>
-            <div id="preview"></div>
-            <form id="filters" hidden>
-              <input
-                type="search"
-                id="query"
-                aria-label="Search transactions"
-                placeholder="Search transactions"
-              />
-              <button id="open" type="button">Filters</button>
+            <form id="filters">
+              <small id="preview">Static preview</small>
               <div id="fields">
-                <label
-                  >Date<select id="date">
+                <label class="pill search-pill"
+                  ><svg
+                    class="icon"
+                    aria-hidden="true"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <use href="#icon-search" /></svg
+                  ><input
+                    type="search"
+                    id="query"
+                    aria-label="Search transactions"
+                    placeholder="Search transactions" /></label
+                ><label class="pill"
+                  ><span aria-hidden="true"></span
+                  ><svg
+                    class="icon"
+                    aria-hidden="true"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <use href="#icon-chevron-down" /></svg
+                  ><select id="date" aria-label="Date">
                     <option>Last 30 days</option>
                     <option>1–7 Jun</option>
                     <option>8–12 Jun</option>
                   </select></label
-                >
-                <label
-                  >Type<select id="type">
+                ><span class="pill highlight" id="duplicate"
+                  >Start – End
+                  <svg
+                    class="icon"
+                    aria-hidden="true"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <use href="#icon-chevron-down" /></svg></span
+                ><label class="pill"
+                  ><span aria-hidden="true"></span
+                  ><svg
+                    class="icon"
+                    aria-hidden="true"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <use href="#icon-chevron-down" /></svg
+                  ><select id="type" aria-label="Type">
                     <option>All types</option>
                     <option>Card payment</option>
                     <option>Deposit</option>
                     <option>Transfer</option>
                   </select></label
-                >
-                <label
-                  >Status<select id="status">
+                ><label class="pill"
+                  ><span aria-hidden="true"></span
+                  ><svg
+                    class="icon"
+                    aria-hidden="true"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <use href="#icon-chevron-down" /></svg
+                  ><select id="status" aria-label="Status">
                     <option>All statuses</option>
                     <option>Pending</option>
                     <option>Completed</option>
                   </select></label
                 >
-                <button class="primary" type="submit">Apply filters</button>
               </div>
               <div id="chips"></div>
             </form>
@@ -1073,91 +1249,37 @@
           and adds filters beside the date. Enable JavaScript to try
           filtering.</noscript
         >
-        <aside>
-          All three drafts were constructed for this walkthrough. The first two
-          are previews. In the third, try finding pending card payments from 1–7
-          June.
-        </aside>
+        <aside>The first two drafts are previews. Try the filters in the third.</aside>
       </section>
       <section tabindex="-1" id="workflow">
         <small>02 / 07</small>
-        <h2>What the agent needed to know</h2>
-        <p>
-          I started with a practical question. If a designer already knows which
-          component to use, where do they look to see how it works?
-        </p>
-        <p>
-          Storybook gave us a place to bring working examples, component options
-          and documentation together. It also made it easier to prototype app
-          experiences in a browser. I connected that reference to the agent and
-          wrote usage guidance that both the design and HTML workflows could
-          read.
-        </p>
-        <p>
-          A button is a good example of the gap I was trying to close. A
-          component library can tell an agent that a primary button exists. The
-          designer still has to explain which action deserves that emphasis.
-        </p>
-        <p>
-          In the banking example, <strong>Apply filters</strong> commits the
-          selection. <strong>Clear all</strong> removes it. Giving both actions
-          equal visual weight makes it easier to lose a selection someone just
-          spent time building.
-        </p>
-        <p>
-          I wanted that decision to be available wherever the interface was
-          being created. Keeping one set of written rules also gave us one place
-          to update the guidance when it changed.
-        </p>
+        <h2>From components to design decisions</h2>
+        <p>A component library shows the agent how to draw a filter. Who decides when the results should update?</p>
+        <p>Both workflows draw on the same usage guidelines I wrote for the components in Storybook. A single update keeps Figma designs and HTML prototypes in sync.</p>
+        
+        <p>Here, filtering is quick and easy to undo. Choosing <strong>Pending</strong> updates the list immediately. Choosing <strong>All statuses</strong> removes that filter.</p>
+        
         <details class="panel">
-          <summary>Why does button hierarchy matter?</summary>
+          <summary>How can I tell which filters are active?</summary>
           <div class="sample">
-            <span class="primary">Clear all</span
-            ><span class="primary">Apply filters</span>
+            <span class="chip">Last 30 days</span><span class="chip">Type</span
+            ><span class="chip active">✓ Pending</span>
           </div>
-          <p>Two equally prominent actions compete.</p>
-          <div class="sample">
-            <span>Clear all</span><span class="primary">Apply filters</span>
-          </div>
-          <p>
-            Give the action that commits the selection the strongest emphasis.
-          </p>
+          <p>A checkmark and darker fill identify active filters. Clear all restores the full list.</p>
         </details>
       </section>
       <section tabindex="-1" id="outputs">
         <small>03 / 07</small>
-        <h2>One brief, two ways to use the result</h2>
-        <p>
-          I separated the work of understanding a product requirements document
-          (PRD) from the work of drawing screens.
-        </p>
-        <p>
-          The planning step extracts requirements, checks for references,
-          identifies the screens involved and proposes a layout using available
-          templates. From there, the workflow can produce an editable design, a
-          browser prototype or both.
-        </p>
-        <p>
-          For the banking brief, I’d want the plan to cover the original list,
-          an open filter panel, filtered results and an empty state. That last
-          state matters. A customer who sees no results needs to know whether
-          the account is empty or the filters are too narrow.
-        </p>
-        <p>
-          <strong>For a designer</strong>, I’d show those states together in
-          Figma so the team can compare the hierarchy and check how the design
-          holds up when the list disappears.
-        </p>
-        <p>
-          <strong>For a product manager</strong>, I’d put the same states into a
-          clickable prototype and ask someone to find a pending payment.
-          Watching where they look first can settle a discussion about whether
-          the status filter is easy to find.
-        </p>
+        <h2>One plan, two outputs</h2>
+        <p>Before generating a design, the agent reads the product requirements document (PRD), checks for reference screens and maps out the screens and states the brief requires.</p>
+        
+        <p>An empty list needs special attention. Can customers tell whether they have no transactions or their filters are too narrow?</p>
+        <p><strong>Designers</strong> can compare states side by side in Figma.</p>
+        <p><strong>Product managers</strong> can use the HTML prototype to see whether someone can find a pending payment unaided.</p>
         <div class="panel">
           <small>Prepared design frames</small>
           <div class="choices" id="frames">
-            <button>All activity</button><button>Filters open</button
+            <button>All activity</button><button>Pending only</button
             ><button>Two matches</button><button>Empty state</button>
           </div>
           <div id="frame" class="bank" aria-live="polite"></div>
@@ -1179,32 +1301,12 @@
       </section>
       <section tabindex="-1" id="wait">
         <small>04 / 07</small>
-        <h2>Designing around the wait</h2>
-        <p>
-          The workflow was too slow for the kind of back-and-forth designers
-          wanted. Retrieving documentation, building editable layers and
-          checking the result all took time.
-        </p>
-        <p>
-          That changed how I thought about the experience. If someone starts a
-          task before a meeting, what do they need to decide before they walk
-          away? What’s important enough to interrupt them?
-        </p>
-        <p>
-          I put choices about the deliverable up front. Designers could request
-          a browser prototype, choose how many layouts to explore and specify
-          the screen sizes they needed. Requiring approval at every intermediate
-          step would have defeated the point of handing the task off.
-        </p>
-        <p>
-          When the agent needed input, the workflow could pause. The platform
-          already supported chat notifications and replies, so a designer could
-          answer a question from chat and get a message when the work was ready.
-        </p>
-        <p>
-          That made it possible to step away. The wait was still a problem for
-          anyone who needed an answer during a design discussion.
-        </p>
+        <h2>Designing for the wait</h2>
+        <p>Retrieving documentation, building editable layers and checking the result all took time. Designers wanted to keep working while the agent prepared a draft.</p>
+        
+        <p>To let designers start a task before a meeting and step away, I moved three decisions up front. How many layouts? Which screen sizes? Should the agent also build an HTML prototype?</p>
+        <p>If a question came up, the agent could pause and ask in the team’s existing chat. Designers could reply there and get a notification when the draft was ready.</p>
+        <p>That made it easier to step away, but generation was still too slow for live design discussions.</p>
         <div id="setup" class="panel">
           <small>Illustrative configuration</small>
           <div class="sample">
@@ -1244,18 +1346,9 @@
       </section>
       <section tabindex="-1" id="handoff">
         <small>05 / 07</small>
-        <h2>When to ask instead of guessing</h2>
-        <p>
-          Two screens can look almost identical and serve different purposes. In
-          a banking app, a card’s activity and an account’s transaction history
-          might both show the same purchase. Only one includes the salary
-          payment that arrived that morning.
-        </p>
-        <p>
-          I defined a boundary for the agent. A named screen gives it a
-          reference to work from. If the brief leaves the screen unspecified,
-          visual similarity alone is too little evidence to choose one.
-        </p>
+        <h2>When to ask for clarification</h2>
+        <p>A café payment can appear in both card activity and account history. A salary deposit appears in only one.</p>
+        <p>That distinction shaped the agent’s instructions. Use the screen named in the brief. If the brief is ambiguous, ask which screen to update.</p>
         <div class="panel">
           <small>Sample conversation</small>
           <div class="bubble right">
@@ -1270,45 +1363,16 @@
           </div>
           <div id="response" aria-live="polite"></div>
         </div>
-        <p>
-          That answer changes which transactions people can see. It’s worth
-          interrupting the designer for.
-        </p>
+        <p>The answer determines which transactions customers can see.</p>
       </section>
       <section tabindex="-1" id="checks">
         <small>06 / 07</small>
-        <h2>A design can pass every check and still be wrong</h2>
-        <p>
-          I defined criteria for component reuse, typography, layout and
-          styling. The generation step received those rules up front. A separate
-          agent reviewed the result and could correct violations.
-        </p>
-        <p>
-          In the fictional filter panel, the review might flag two primary
-          buttons, a custom date field and a hardcoded gap between controls.
-          Those are specific issues with clear fixes.
-        </p>
-        <p>
-          Now go back to the second draft. The table uses approved components.
-          The spacing follows the grid. The statement action is a valid menu
-          item.
-          <strong
-            >Which check would catch the fact that nobody asked us to move
-            it?</strong
-          >
-        </p>
-        <p>
-          That question changed what we wanted to give the agent. Alongside
-          design system guidance, our team began exploring a reference library
-          of existing screens. I wanted the agent to see both the current
-          experience and the standards for new work.
-        </p>
-        <p>
-          My default was to preserve the parts outside the request and apply
-          current standards to new elements. If a conflict would materially
-          change an existing flow, the designer should decide whether to expand
-          the scope.
-        </p>
+        <h2>What automated checks miss</h2>
+        <p>A second agent reviewed each draft against the criteria I defined for component reuse, typography, layout and styling. It could correct rule violations automatically.</p>
+        
+        <p>The second draft uses approved components throughout. <strong>But who asked to move Download statement into a menu?</strong></p>
+        <p>That gap led us to explore a library of existing screens alongside the design system.</p>
+        <p>By default, the agent should leave unrelated elements alone and apply current standards to new ones. If a conflict would change an existing flow, the designer decides how far to go.</p>
         <div class="panel">
           <small>Illustrative review</small>
           <div id="audit" aria-live="polite"></div>
@@ -1321,27 +1385,10 @@
       <section tabindex="-1" id="measure">
         <small>07 / 07</small>
         <h2>What I’d measure next</h2>
-        <p>
-          A completed generation tells me that the workflow ran. It tells me
-          very little about whether the result was worth waiting for.
-        </p>
-        <p>
-          For a designer, I’d measure the hands-on time between opening a draft
-          and feeling ready to discuss it with a product manager. I’d also count
-          how often they had to restore something the agent changed outside the
-          brief.
-        </p>
-        <p>
-          For a product manager, I’d ask whether someone could complete the
-          intended task in the prototype without an explanation. In this
-          example, could they find the pending payment and get back to the full
-          list?
-        </p>
-        <p>
-          Those are the questions I’d use to evaluate the next version. They’re
-          also the reason I’d keep the original screen beside the generated one
-          during review.
-        </p>
+        <p>A successful generation tells us the workflow ran. Was the draft useful?</p>
+        <p><strong>Design effort.</strong> How much editing does it take to get a draft ready for discussion? How often do designers have to undo changes outside the brief?</p>
+        <p><strong>Task completion.</strong> Can a customer find a pending payment and return to the full list without help?</p>
+        
         <button class="launch">
           Try the customer task
           <svg
@@ -1359,11 +1406,7 @@
       </section>
       <section tabindex="-1" id="closing">
         <h2>What I took away</h2>
-        <p>
-          When I started, I was focused on teaching an agent how to use our
-          components. The most useful design rule I came away with was about
-          restraint.
-        </p>
+        <p>Teaching the agent which components to use was the starting point. The harder design decision was what to leave alone.</p>
         <div class="panel">
           <small>Original</small>
           <div class="bankhead">
@@ -1440,10 +1483,7 @@
             ></span>
           </div>
         </div>
-        <blockquote>
-          If someone asks for a filter, they should be able to recognise the
-          rest of the page.
-        </blockquote>
+        <blockquote>Add a filter. Keep the rest of the page familiar.</blockquote>
         <footer>
           <a href="#compare"
             >Compare again
@@ -1555,12 +1595,10 @@
           },
           { rootMargin: "-80px 0px" },
         );
-        document
-          .querySelectorAll("main > section")
-          .forEach((section) => {
-            section.classList.add("pending");
-            observer.observe(section);
-          });
+        document.querySelectorAll("main > section").forEach((section) => {
+          section.classList.add("pending");
+          observer.observe(section);
+        });
       })();
 
       const $ = (id) => document.getElementById(id);
@@ -1611,32 +1649,56 @@
         group.forEach((el, i) => (el.onclick = () => choose(i)));
         return choose;
       }
+      const titles = [
+        "The current experience",
+        "Two controls for one date range",
+        "Consistent components, unfamiliar layout",
+        "Two new filters, same familiar layout",
+      ];
       const captions = [
-        "Start here. Notice the date control, daily groups and Download statement action.",
-        "All three filters are present. Which of the two date controls sets the range?",
-        "The components follow the rules, but the daily groups have disappeared. Where did Download statement go?",
-        "Try it. Find pending card payments from 1–7 June, then clear the filters.",
+        "Notice the date pill, daily groups and visible statement download.",
+        "A new date range competes with Last 30 days. Which one controls the list?",
+        "Daily groups become a table. Download statement moves into More.",
+        "Try finding pending card payments from 1–7 June. Results update instantly.",
       ];
       const reasons = [
-        "The original page already has a date selector.",
+        "The existing date control already handles date ranges.",
         "The draft added a second date field beside the existing one.",
         "The statement action moved into More, outside the scope of the request.",
         "Type and status join the existing date control. The account and statement action stay in place.",
       ];
-      let mode = 0,
+      let searchText = "",
+        mode = 0,
         selected = [0, 0, 0];
       const fields = ["date", "type", "status"].map($);
-      function sheet(open) {
-        $("fields").classList.toggle("open", open);
-        $("open").setAttribute("aria-expanded", open);
-        $("open").textContent = open
-          ? "Close filters"
-          : "Filters (" + selected.filter(Boolean).length + ")";
+
+      // Keep the original search and date controls in place in all four drafts.
+      function showValue(el) {
+        el.parentElement.classList.toggle("active", el.selectedIndex > 0);
+        if (mode === 3)
+          el.parentElement.classList.toggle(
+            "highlight",
+            el.id !== "date" && !el.selectedIndex,
+          );
+
+        el.parentElement.querySelector("span").textContent =
+          el.selectedIndex || el.id === "date"
+            ? el.selectedOptions[0].text
+            : el.getAttribute("aria-label");
       }
       function sync() {
-        fields.forEach((el, i) => (el.selectedIndex = selected[i]));
-        sheet(false);
+        fields.forEach((el, i) => {
+          el.selectedIndex = mode === 3 ? selected[i] : 0;
+          showValue(el);
+        });
       }
+      fields.forEach((field, index) => {
+        field.onchange = () => {
+          selected[index] = field.selectedIndex;
+          showValue(field);
+          refresh();
+        };
+      });
       function refresh() {
         const live = mode === 3;
         const [date, type, status] = selected;
@@ -1651,13 +1713,17 @@
             )
           : records;
         $("rows").className = mode === 2 ? "flat" : "";
-        $("rows").innerHTML = list(matches, mode === 2);
+        $("rows").innerHTML =
+          (mode === 2
+            ? '<div class="tablehead"><span>Date</span><span>Transaction</span><span>Status</span><span>Amount</span></div>'
+            : "") + list(matches, mode === 2);
         const done =
           live &&
           date === 1 &&
           type === 1 &&
           status === 1 &&
-          matches.length === 2;
+          matches.length === 2 &&
+          !q;
         $("count").textContent =
           matches.length +
           " transaction" +
@@ -1666,43 +1732,29 @@
             ? " · Task complete! Clear all to return to the full list."
             : "");
         $("chips").replaceChildren();
-        selected.forEach((choice, i) => {
-          if (!choice) return;
-          const chip = document.createElement("button");
-          chip.type = "button";
-          chip.textContent = fields[i].options[choice].text;
-          chip.insertAdjacentHTML(
-            "beforeend",
-            " <svg class='icon lucide lucide-x' aria-hidden='true' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><use href='#icon-x'/></svg>",
-          );
-          chip.setAttribute(
-            "aria-label",
-            "Remove " + fields[i].options[choice].text,
-          );
-          chip.onclick = () => {
-            selected[i] = 0;
-            sync();
-            refresh();
-            $("chips").querySelector("button").focus();
-          };
-          $("chips").append(chip);
-        });
+        if (!live) return;
+        if (selected.some(Boolean)) {
+          const label = document.createElement("span");
+          label.textContent = selected.filter(Boolean).length + " active";
+          $("chips").append(label);
+        }
         const clear = document.createElement("button");
         clear.type = "button";
         clear.textContent = "Clear all";
         clear.onclick = () => {
+          searchText = $("query").value = "";
           selected = [0, 0, 0];
           sync();
           refresh();
           $("query").focus();
         };
-        $("chips").append(clear);
+        if (selected.some(Boolean) || q) $("chips").append(clear);
         if (q && !matches.length)
           $("rows").innerHTML +=
             '<button type="button" id="clearSearch">Clear search</button>';
         if ($("clearSearch"))
           $("clearSearch").onclick = () => {
-            $("query").value = "";
+            searchText = $("query").value = "";
             refresh();
             $("query").focus();
           };
@@ -1715,6 +1767,23 @@
       }
       const choose = buttons("modes", (i) => {
         mode = i;
+        $("play").dataset.mode = i;
+        $("headline").textContent = titles[i];
+        $("sources").replaceChildren();
+        const sources = ["Brief", "Design system", "Existing screen"];
+        $("sources").append(i ? "AI inputs" : "Reference");
+        if (i === 0) sources.splice(0, 3, "Original screen");
+        sources.forEach((name, k) => {
+          const item = document.createElement("span");
+          const included = !i || k < i;
+          item.className = included ? "provided" : "missing";
+          item.textContent = (included ? "✓ " : "– ") + name;
+          item.setAttribute(
+            "aria-label",
+            name + (included ? " included" : " excluded"),
+          );
+          $("sources").append(item);
+        });
         $("caption").textContent = captions[i];
         $("reason").textContent = reasons[i];
         $("download").innerHTML =
@@ -1722,19 +1791,21 @@
             ? 'More <svg class="icon lucide lucide-ellipsis" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="#icon-ellipsis"/></svg>'
             : "<svg class='icon lucide lucide-download' aria-hidden='true' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><use href='#icon-download'/></svg> Download statement";
         $("download").className = i === 2 ? "highlight" : "";
-        $("preview").hidden = i === 3;
-        $("preview").innerHTML =
-          '<small>Static preview</small><div class="sample"><span class="chipish"><svg class="icon lucide lucide-search" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="#icon-search"/></svg> Search transactions</span><span class="chipish highlight">Last 30 days <svg class="icon lucide lucide-chevron-down" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="#icon-chevron-down"/></svg></span>' +
-          (i === 1
-            ? '<span class="chipish highlight">Start – End <svg class="icon lucide lucide-chevron-down" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="#icon-chevron-down"/></svg></span>'
-            : "") +
-          (i
-            ? '<span class="chipish">Type <svg class="icon lucide lucide-chevron-down" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="#icon-chevron-down"/></svg></span><span class="chipish">Status <svg class="icon lucide lucide-chevron-down" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="#icon-chevron-down"/></svg></span>'
-            : "") +
-          "</div>";
-        $("filters").hidden = i !== 3;
-        $("fields").classList.add("highlight");
-        $("open").classList.add("highlight");
+
+        const live = i === 3;
+        $("preview").textContent = live ? "Interactive demo" : "Static preview";
+        $("duplicate").hidden = i !== 1;
+        $("query").disabled = !live;
+        $("query").value = live ? searchText : "";
+        fields.forEach((el, index) => {
+          el.disabled = !live;
+          el.parentElement.hidden = index > 0 && i === 0;
+          el.parentElement.classList.toggle(
+            "highlight",
+            index === 0 ? i === 1 : live && !selected[index],
+          );
+        });
+
         $("next").innerHTML = [
           "Next draft <svg class='icon lucide lucide-arrow-right' aria-hidden='true' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><use href='#icon-arrow-right'/></svg>",
           "Next draft <svg class='icon lucide lucide-arrow-right' aria-hidden='true' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><use href='#icon-arrow-right'/></svg>",
@@ -1752,21 +1823,19 @@
       $("next").onclick = () => reveal((mode + 1) % 4);
       $("mark").onclick = () => highlight($("reason").hidden);
       $("reset").onclick = () => {
+        searchText = "";
         $("filters").reset();
         selected = [0, 0, 0];
-        highlight(false);
+        highlight(true);
         choose(0);
       };
-      $("open").onclick = () => sheet(!$("fields").classList.contains("open"));
-      $("filters").onsubmit = (e) => {
-        e.preventDefault();
-        selected = fields.map((el) => el.selectedIndex);
-        sync();
+      $("filters").onsubmit = (event) => event.preventDefault();
+      $("query").oninput = () => {
+        searchText = $("query").value;
         refresh();
-        if ($("open").offsetWidth) $("open").focus();
       };
-      $("query").oninput = refresh;
       choose(0);
+      highlight(true);
       document
         .querySelectorAll(".launch")
         .forEach((el) => (el.onclick = () => reveal(3)));
@@ -1775,12 +1844,19 @@
           '<b>Everyday account</b><div class="sample">' +
           [
             "Last 30 days",
-            'Date <svg class="icon lucide lucide-chevron-down" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="#icon-chevron-down"/></svg> &nbsp; Type <svg class="icon lucide lucide-chevron-down" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="#icon-chevron-down"/></svg> &nbsp; Status <svg class="icon lucide lucide-chevron-down" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="#icon-chevron-down"/></svg> &nbsp; <span class="primary">Apply filters</span>',
+            '<span class="chip active">✓ Pending</span>',
             "1–7 Jun · Card payment · Pending",
             "Deposit · Pending",
           ][i] +
           "</div>" +
-          list([records, records.slice(0, 1), [records[1], records[4]], []][i]);
+          list(
+            [
+              records,
+              records.filter((row) => row[3] === "Pending"),
+              [records[1], records[4]],
+              [],
+            ][i],
+          );
       })(0);
       function configure() {
         const n = $("layouts").value;
@@ -1822,12 +1898,14 @@
             : '<span class="chipish">Custom dates</span>') +
           '<div class="sample" style="gap:' +
           (fixed ? 16 : 13) +
-          'px"><span class="' +
-          (fixed ? "" : "primary") +
-          '">Clear all</span><span class="primary">Apply filters</span></div></div>' +
+          'px"><span class="chip' +
+          (fixed ? " active" : "") +
+          '">' +
+          (fixed ? "✓ Pending" : "Pending") +
+          "</span><span>Clear all</span></div></div>" +
           (fixed
-            ? "<svg class='icon lucide lucide-check' aria-hidden='true' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><use href='#icon-check'/></svg> One primary action · Standard date picker · 16 px spacing token. The statement action is still hidden under More."
-            : "Two primary actions · Custom date field · Hardcoded 13 px gap.");
+            ? "<svg class='icon lucide lucide-check' aria-hidden='true' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><use href='#icon-check'/></svg> Marked selection · Standard date picker · 16 px spacing token. The statement action is still hidden under More."
+            : "Unmarked selection · Custom date field · Hardcoded 13 px gap.");
         $("correct").textContent = fixed
           ? "Undo corrections"
           : "Show corrections";
@@ -1842,6 +1920,7 @@
       };
       audit();
       if (location.protocol === "file:") {
+        
         document.querySelector(".back").href = "https://yichang93.github.io/";
         document.querySelector("footer a:last-child").href =
           "https://yichang93.github.io/#/case-studies/ai-spot";
