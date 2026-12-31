@@ -9,7 +9,7 @@
       content="Explore a fictional banking demo and see how Yichang Li designed AI workflows for product teams."
     />
     <style>
-      @import url("https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&display=swap");
+      @import url("https://fonts.googleapis.com/css2?family=Geist:wght@100..900&display=swap");
       * {
         box-sizing: border-box;
       }
@@ -22,49 +22,157 @@
         color: #171717;
         font:
           16px/1.6 Geist,
-          Arial,
           sans-serif;
         --ink: #074f49;
         --mint: #dff5ec;
         --line: #dbe3e1;
       }
-      main {
-        width: min(100% - 36px, 832px);
+
+      html {
+        scroll-padding-top: 80px;
+      }
+      #progress {
+        position: fixed;
+        z-index: 60;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 2px;
+        background: #171717;
+        transform: scaleX(0);
+        transform-origin: left;
+        pointer-events: none;
+      }
+      .toolbar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        z-index: 50;
+        background: rgb(245 245 245 / 0.8);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+      }
+      .toolbar > div {
+        max-width: 72rem;
+        padding-inline: var(--gutter);
+        height: 64px;
+        display: flex;
+        align-items: center;
         margin: auto;
-        padding: 92px 0;
+      }
+      body {
+        --gutter: 1rem;
+      }
+      main {
+        max-width: 56rem;
+        margin: auto;
+        padding: 6rem var(--gutter) 5rem;
       }
       h1,
       h2,
       blockquote {
-        letter-spacing: -0.035em;
-        line-height: 1.1;
         margin: 0;
+        letter-spacing: -0.025em;
       }
       h1 {
-        font-size: clamp(36px, 5vw, 60px);
+        font-size: 2.25rem;
+        line-height: 2.5rem;
         font-weight: 800;
       }
       h2 {
-        font-size: clamp(30px, 4vw, 42px);
-        max-width: 730px;
-        margin: 10px 0 24px;
+        font-size: 1.875rem;
+        line-height: 2.25rem;
+        font-weight: 700;
+        margin-bottom: 1rem;
       }
       section {
-        margin-top: 82px;
-        scroll-margin: 32px;
+        margin-top: 8rem;
         outline: none;
       }
+      section > small {
+        margin-bottom: 0.5rem;
+        color: #737373;
+        letter-spacing: 0.15em;
+      }
       p {
-        font-size: 19px;
-        line-height: 1.68;
-        color: #494949;
-        max-width: 745px;
+        font-size: 1rem;
+        line-height: 1.625;
+        color: #525252;
+        margin: 0;
+      }
+      section > p {
+        max-width: 42rem;
+      }
+      section > p + p,
+      section > .panel + p {
+        margin-top: 1rem;
       }
       header p {
-        font-size: clamp(19px, 2vw, 24px);
-        line-height: 1.56;
-        max-width: none;
-        margin: 16px 0 24px;
+        font-size: 1.25rem;
+        margin: 1rem 0 1.5rem;
+      }
+      #overview,
+      #compare {
+        margin-top: 4rem;
+      }
+      #overview h2 {
+        font-size: 1.875rem;
+        line-height: 2.25rem;
+        letter-spacing: normal;
+        margin-bottom: 0;
+      }
+      .overview-grid {
+        display: grid;
+        gap: 4rem;
+        margin-top: 4rem;
+      }
+      .facts {
+        margin: 0;
+        display: grid;
+        gap: 1.5rem;
+        align-content: start;
+        color: #525252;
+        line-height: 1.5;
+      }
+      .facts div {
+        display: flex;
+        gap: 1rem;
+      }
+      .facts dt {
+        width: 6rem;
+        flex-shrink: 0;
+      }
+      .facts dd {
+        margin: 0;
+      }
+      .overview-grid p + p {
+        margin-top: 0.5rem;
+      }
+      @media (min-width: 48rem) {
+        body {
+          --gutter: 2rem;
+        }
+        h1 {
+          font-size: 3rem;
+          line-height: 3rem;
+        }
+        h2 {
+          font-size: 2.25rem;
+          line-height: 2.5rem;
+        }
+        header p {
+          font-size: 1.5rem;
+        }
+      }
+      @media (min-width: 64rem) {
+        h1 {
+          font-size: 3.75rem;
+          line-height: 3.75rem;
+        }
+        .overview-grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
       }
       strong {
         color: #191919;
@@ -75,7 +183,7 @@
         font-weight: 600;
         border-left: 4px solid #2f9b82;
         padding-left: 24px;
-        margin: 36px 0;
+        margin: 32px 0;
       }
       aside {
         font-size: 14px;
@@ -97,7 +205,7 @@
         flex-wrap: wrap;
       }
       nav {
-        margin: 0 0 36px;
+        margin: 0 0 48px;
       }
       button,
       select,
@@ -106,7 +214,6 @@
       .primary {
         font:
           500 14px/1.4 Geist,
-          Arial,
           sans-serif;
         color: inherit;
       }
@@ -135,13 +242,6 @@
       :focus-visible {
         outline: 3px solid #1563c0;
         outline-offset: 3px;
-      }
-      .back {
-        position: fixed;
-        top: 80px;
-        left: max(16px, 50vw - 550px);
-        box-shadow: 0 2px 9px #0001;
-        z-index: 4;
       }
       .primary,
       .choices button[aria-pressed="true"],
@@ -227,14 +327,14 @@
         color: #153735;
         padding: 28px;
         border-radius: 24px;
-        margin: 30px 0 0;
+        margin: 48px 0 0;
       }
       .panel p {
         font-size: 16px;
         color: inherit;
       }
       .stage {
-        scroll-margin: 18px;
+        scroll-margin: 0;
       }
       .topline,
       .bankhead,
@@ -418,29 +518,13 @@
         font-weight: 600;
       }
       footer {
-        margin-top: 60px;
+        margin-top: 64px;
       }
       footer a:last-child {
         background: #171717;
         color: #fff;
       }
-      @media (max-width: 1090px) {
-        .back {
-          position: absolute;
-          top: 20px;
-          left: max(18px, 50vw - 416px);
-        }
-      }
       @media (max-width: 700px) {
-        main {
-          padding-top: 86px;
-        }
-        section {
-          margin-top: 56px;
-        }
-        p {
-          font-size: 17px;
-        }
         nav {
           gap: 6px;
         }
@@ -610,6 +694,9 @@
         width: 14px;
         height: 14px;
       }
+      @media (prefers-reduced-motion: no-preference) and (min-height: 200px) {
+        section.pending:not(:focus-within) {opacity:0}
+      }
     </style>
   </head>
   <body>
@@ -660,19 +747,24 @@
         </symbol>
       </defs>
     </svg>
-    <a class="back" href="/#/"
-      ><svg
-        class="icon lucide lucide-arrow-left"
-        aria-hidden="true"
-        fill="none"
-        stroke="currentColor"
-        stroke-width="2"
-        stroke-linecap="round"
-        stroke-linejoin="round"
-      >
-        <use href="#icon-arrow-left" /></svg
-      >Back</a
-    >
+    <div id="progress" aria-hidden="true"></div>
+    <div class="toolbar">
+      <div>
+        <a class="back" href="/#/"
+          ><svg
+            class="icon lucide lucide-arrow-left"
+            aria-hidden="true"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <use href="#icon-arrow-left" /></svg
+          >Back</a
+        >
+      </div>
+    </div>
     <main>
       <header>
         <h1>From PRD to Prototype</h1>
@@ -832,34 +924,48 @@
         </aside>
       </header>
       <section tabindex="-1" id="overview">
-        <h2>Project overview</h2>
-        <p>
-          <strong>Role</strong> · Product Designer<br /><strong>Focus</strong> ·
-          Agent behaviour, interaction design, design systems and prototyping<br /><strong
-            >Users</strong
-          >
-          · Product designers and product managers
-        </p>
-        <p>
-          Designers were spending time correcting AI-generated interfaces.
-          Engineers were getting custom versions of components we already
-          maintained. We were also trying to make our design system easier for
-          teams to adopt. I saw a common problem. The people using AI had to
-          keep supplying design knowledge that we had already documented
-          elsewhere.
-        </p>
-        <p>
-          I built our Storybook component reference, connected it to AI tools
-          through the Model Context Protocol (MCP), and built the skill that
-          composes editable designs in Figma. I wrote component guidance,
-          defined configuration options and evaluation criteria, and led
-          adoption and training. I worked with teammates on design tokens and
-          the Figma-to-code workflow.
-        </p>
-        <p>
-          Together, we were building a way for people to hand off a first draft
-          and come back to something they could discuss, edit or test.
-        </p>
+        <h2>Project Overview</h2>
+        <div class="overview-grid">
+          <dl class="facts">
+            <div>
+              <dt>Role:</dt>
+              <dd>Product Designer</dd>
+            </div>
+            <div>
+              <dt>Focus:</dt>
+              <dd>
+                Agent behaviour, interaction design, design systems and
+                prototyping
+              </dd>
+            </div>
+            <div>
+              <dt>Users:</dt>
+              <dd>Product designers and product managers</dd>
+            </div>
+          </dl>
+          <div>
+            <p>
+              Designers were spending time correcting AI-generated interfaces.
+              Engineers were getting custom versions of components we already
+              maintained. We were also trying to make our design system easier
+              for teams to adopt. I saw a common problem. The people using AI
+              had to keep supplying design knowledge that we had already
+              documented elsewhere.
+            </p>
+            <p>
+              I built our Storybook component reference, connected it to AI
+              tools through the Model Context Protocol (MCP), and built the
+              skill that composes editable designs in Figma. I wrote component
+              guidance, defined configuration options and evaluation criteria,
+              and led adoption and training. I worked with teammates on design
+              tokens and the Figma-to-code workflow.
+            </p>
+            <p>
+              Together, we were building a way for people to hand off a first
+              draft and come back to something they could discuss, edit or test.
+            </p>
+          </div>
+        </div>
       </section>
       <section tabindex="-1" id="compare">
         <small>01 / 07</small>
@@ -1368,6 +1474,95 @@
       </section>
     </main>
     <script>
+      // Mirror the portfolio's motion without loading a second copy of its React bundle.
+      (() => {
+        const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+        const bar = document.getElementById("progress");
+        let position = 0,
+          velocity = 0,
+          target = 0,
+          last = 0,
+          frame = 0;
+        function tick(now) {
+          // Damped spring, stiffness 200 and damping 30.
+          let dt = Math.min((now - last) / 1000, 0.05);
+          last = now;
+          while (dt > 0) {
+            const step = Math.min(dt, 1 / 120);
+            velocity += (200 * (target - position) - 30 * velocity) * step;
+            position += velocity * step;
+            dt -= step;
+          }
+          if (
+            reduced.matches ||
+            (Math.abs(position - target) < 0.001 && Math.abs(velocity) < 0.01)
+          ) {
+            position = target;
+            velocity = frame = 0;
+          } else frame = requestAnimationFrame(tick);
+          bar.style.transform = "scaleX(" + position + ")";
+        }
+        function update() {
+          const range = document.documentElement.scrollHeight - innerHeight;
+          target = range > 0 ? Math.max(0, Math.min(1, scrollY / range)) : 0;
+          if (!frame) {
+            last = performance.now();
+            frame = requestAnimationFrame(tick);
+          }
+        }
+        addEventListener("scroll", update, { passive: true });
+        addEventListener("resize", update);
+        addEventListener("pageshow", update);
+        if ("ResizeObserver" in window)
+          new ResizeObserver(update).observe(document.body);
+        update();
+        if (
+          reduced.matches ||
+          !window.IntersectionObserver ||
+          !Element.prototype.animate
+        )
+          return;
+        function reveal(element, y, duration = 600, delay = 0) {
+          if (reduced.matches || element.matches(":focus-within")) return;
+          element.animate(
+            [
+              { opacity: 0, transform: "translateY(" + y + "px)" },
+              { opacity: 1, transform: "translateY(0)" },
+            ],
+            {
+              duration,
+              delay,
+              easing: "cubic-bezier(.25,1,.5,1)",
+              fill: "backwards",
+            },
+          );
+        }
+        if (!location.hash && scrollY === 0) {
+          reveal(document.querySelector("h1"), 24);
+          reveal(document.querySelector("header p"), 16, 600, 120);
+          reveal(document.querySelector("header nav"), 16, 600, 120);
+          reveal(document.querySelector(".hero"), 20, 700, 250);
+          reveal(document.querySelector("header aside"), 20, 700, 250);
+        }
+        const observer = new IntersectionObserver(
+          (entries) => {
+            for (const entry of entries) {
+              if (!entry.isIntersecting) continue;
+              observer.unobserve(entry.target);
+              entry.target.classList.remove("pending");
+              reveal(entry.target, 32);
+            }
+          },
+          { rootMargin: "-80px 0px" },
+        );
+        document
+          .querySelectorAll("main > section")
+          .forEach((section) => {
+            section.classList.add("pending");
+            observer.observe(section);
+          });
+      })();
+
       const $ = (id) => document.getElementById(id);
       const records = [
         [10, "Canal Books", "Card payment", "Pending", "−S$26.00"],
