@@ -573,10 +573,106 @@
           top: 80%;
         }
       }
+
+      .icon {
+        width: 16px;
+        height: 16px;
+        display: inline-block;
+        vertical-align: -0.18em;
+        pointer-events: none;
+      }
+      .back {
+        display: inline-flex;
+        gap: 8px;
+        align-items: center;
+        padding: 8px 16px;
+        line-height: 20px;
+        box-shadow:
+          0 1px 3px #0002,
+          0 1px 2px -1px #0002;
+      }
+      .back:hover {
+        background: #fafafa;
+        box-shadow:
+          0 4px 6px -1px #0002,
+          0 2px 4px -2px #0002;
+      }
+      @media (prefers-reduced-motion: no-preference) {
+        .back .icon {
+          transition: transform 0.2s;
+        }
+        .back:hover .icon {
+          transform: translateX(-2px);
+        }
+      }
+      #chips .icon,
+      .sample .icon {
+        width: 14px;
+        height: 14px;
+      }
     </style>
   </head>
   <body>
-    <a class="back" href="/#/">← &nbsp; Back</a>
+    <svg width="0" height="0" aria-hidden="true" style="position: absolute">
+      <defs>
+        <symbol id="icon-arrow-left" viewBox="0 0 24 24">
+          <path d="m12 19-7-7 7-7 M19 12H5" />
+        </symbol>
+        <symbol id="icon-arrow-right" viewBox="0 0 24 24">
+          <path d="M5 12h14 m-7-7 7 7-7 7" />
+        </symbol>
+        <symbol id="icon-arrow-down" viewBox="0 0 24 24">
+          <path d="M12 5v14 m-7-7 7 7 7-7" />
+        </symbol>
+        <symbol id="icon-arrow-up" viewBox="0 0 24 24">
+          <path d="M12 19V5 m-7 7 7-7 7 7" />
+        </symbol>
+        <symbol id="icon-chevron-down" viewBox="0 0 24 24">
+          <path d="m6 9 6 6 6-6" />
+        </symbol>
+        <symbol id="icon-x" viewBox="0 0 24 24">
+          <path d="M18 6 6 18 M6 6l12 12" />
+        </symbol>
+        <symbol id="icon-download" viewBox="0 0 24 24">
+          <path
+            d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4 M7 10l5 5 5-5 M12 15V3"
+          />
+        </symbol>
+        <symbol id="icon-refresh-cw" viewBox="0 0 24 24">
+          <path
+            d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8 M21 3v5h-5 M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16 M8 16H3v5"
+          />
+        </symbol>
+        <symbol id="icon-check" viewBox="0 0 24 24">
+          <path d="M20 6 9 17l-5-5" />
+        </symbol>
+        <symbol id="icon-search" viewBox="0 0 24 24">
+          <path d="M18 10a8 8 0 1 1-16 0 8 8 0 1 1 16 0 M16 16l6 6" />
+        </symbol>
+        <symbol id="icon-ellipsis" viewBox="0 0 24 24">
+          <path d="M5 12h.1 M12 12h.1 M19 12h.1" />
+        </symbol>
+        <symbol id="icon-mouse-pointer" viewBox="0 0 24 24">
+          <path d="M4 4l7 17 2.5-7.5L21 11Z M14 14l7 7" />
+        </symbol>
+        <symbol id="icon-file-text" viewBox="0 0 24 24">
+          <path d="M14 2H5v20h14V7Z M14 2v5h5 M9 12h6 M9 16h6" />
+        </symbol>
+      </defs>
+    </svg>
+    <a class="back" href="/#/"
+      ><svg
+        class="icon lucide lucide-arrow-left"
+        aria-hidden="true"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <use href="#icon-arrow-left" /></svg
+      >Back</a
+    >
     <main>
       <header>
         <h1>From PRD to Prototype</h1>
@@ -587,8 +683,31 @@
           existing product the agent should be allowed to change.
         </p>
         <nav>
-          <a class="primary" href="#compare">Compare designs ↓</a
-          ><a href="#workflow">How it works ↓</a>
+          <a class="primary" href="#compare"
+            >Compare designs
+            <svg
+              class="icon lucide lucide-arrow-down"
+              aria-hidden="true"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <use href="#icon-arrow-down" /></svg></a
+          ><a href="#workflow"
+            >How it works
+            <svg
+              class="icon lucide lucide-arrow-down"
+              aria-hidden="true"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <use href="#icon-arrow-down" /></svg
+          ></a>
         </nav>
         <div class="hero" aria-hidden="true">
           <div class="mock">
@@ -613,7 +732,17 @@
                 <text x="40" y="62" font-size="23" font-weight="bold">
                   Everyday account
                 </text>
-                <text x="328" y="60" font-size="13">↓ Download statement</text>
+                <path
+                  transform="translate(320 49) scale(.55)"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  color="#123337"
+                  d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4 M7 10l5 5 5-5 M12 15V3"
+                />
+                <text x="337" y="60" font-size="13">Download statement</text>
                 <path stroke="#deebe6" d="M40 82H480M40 156H480M40 220H480" />
                 <g fill="#dff6ec">
                   <rect x="40" y="100" width="104" height="34" rx="17" />
@@ -621,9 +750,39 @@
                   <rect x="295" y="100" width="102" height="34" rx="17" />
                 </g>
                 <g font-size="14">
-                  <text x="58" y="122">1–7 Jun ×</text>
-                  <text x="167" y="122">Card payment ×</text>
-                  <text x="310" y="122">Pending ×</text>
+                  <text x="58" y="122">1–7 Jun</text>
+                  <path
+                    transform="translate(114 111) scale(.5)"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    color="#123337"
+                    d="M18 6 6 18 M6 6l12 12"
+                  />
+                  <text x="167" y="122">Card payment</text>
+                  <path
+                    transform="translate(265 111) scale(.5)"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    color="#123337"
+                    d="M18 6 6 18 M6 6l12 12"
+                  />
+                  <text x="310" y="122">Pending</text>
+                  <path
+                    transform="translate(373 111) scale(.5)"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    color="#123337"
+                    d="M18 6 6 18 M6 6l12 12"
+                  />
                   <text x="421" y="122">Clear all</text>
                 </g>
                 <g font-size="17">
@@ -636,10 +795,35 @@
             </svg>
           </div>
           <div class="note">
-            <small>✦ &nbsp; Product brief</small>Add filters to transaction
-            history.
+            <small
+              ><svg
+                class="icon lucide lucide-file-text"
+                aria-hidden="true"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <use href="#icon-file-text" />
+              </svg>
+              Product brief</small
+            >Add filters to transaction history.
           </div>
-          <div class="pointer">↖ &nbsp; New filters</div>
+          <div class="pointer">
+            <svg
+              class="icon lucide lucide-mouse-pointer"
+              aria-hidden="true"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <use href="#icon-mouse-pointer" />
+            </svg>
+            New filters
+          </div>
         </div>
         <aside>
           Fictional banking demo · Prepared examples, no live AI. I created this
@@ -695,7 +879,20 @@
         <div class="stage" id="play" tabindex="-1">
           <div class="topline">
             <small>Interactive walkthrough</small
-            ><button id="reset">Reset demo ↺</button>
+            ><button id="reset">
+              Reset demo
+              <svg
+                class="icon lucide lucide-refresh-cw"
+                aria-hidden="true"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <use href="#icon-refresh-cw" />
+              </svg>
+            </button>
           </div>
           <div id="modes" class="choices">
             <button>Original</button><button>Brief only</button
@@ -747,7 +944,20 @@
           </div>
           <div class="topline">
             <button id="mark" aria-pressed="false">Show changes</button
-            ><button class="primary" id="next">Next draft →</button>
+            ><button class="primary" id="next">
+              Next draft
+              <svg
+                class="icon lucide lucide-arrow-right"
+                aria-hidden="true"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <use href="#icon-arrow-right" />
+              </svg>
+            </button>
           </div>
           <div id="reason" hidden></div>
         </div>
@@ -845,7 +1055,20 @@
             ><button>Two matches</button><button>Empty state</button>
           </div>
           <div id="frame" class="bank" aria-live="polite"></div>
-          <button class="launch">Try the prototype ↑</button>
+          <button class="launch">
+            Try the prototype
+            <svg
+              class="icon lucide lucide-arrow-up"
+              aria-hidden="true"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <use href="#icon-arrow-up" />
+            </svg>
+          </button>
         </div>
       </section>
       <section tabindex="-1" id="wait">
@@ -898,7 +1121,19 @@
             >
           </div>
           <output id="summary"></output
-          ><a href="#handoff">See an example handoff ↓</a>
+          ><a href="#handoff"
+            >See an example handoff
+            <svg
+              class="icon lucide lucide-arrow-down"
+              aria-hidden="true"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <use href="#icon-arrow-down" /></svg
+          ></a>
         </div>
       </section>
       <section tabindex="-1" id="handoff">
@@ -1001,7 +1236,20 @@
           also the reason I’d keep the original screen beside the generated one
           during review.
         </p>
-        <button class="launch">Try the customer task ↑</button>
+        <button class="launch">
+          Try the customer task
+          <svg
+            class="icon lucide lucide-arrow-up"
+            aria-hidden="true"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <use href="#icon-arrow-up" />
+          </svg>
+        </button>
       </section>
       <section tabindex="-1" id="closing">
         <h2>What I took away</h2>
@@ -1013,16 +1261,77 @@
         <div class="panel">
           <small>Original</small>
           <div class="bankhead">
-            Everyday account<span>↓ Download statement</span>
+            Everyday account<span
+              ><svg
+                class="icon lucide lucide-download"
+                aria-hidden="true"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <use href="#icon-download" />
+              </svg>
+              Download statement</span
+            >
           </div>
           <hr />
           <small>Revised</small>
           <div class="bankhead">
-            Everyday account<span>↓ Download statement</span>
+            Everyday account<span
+              ><svg
+                class="icon lucide lucide-download"
+                aria-hidden="true"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <use href="#icon-download" />
+              </svg>
+              Download statement</span
+            >
           </div>
           <div class="sample">
-            <span>Last 30 days ⌄</span><span class="chip">Type ⌄</span
-            ><span class="chip">Status ⌄</span>
+            <span
+              >Last 30 days
+              <svg
+                class="icon lucide lucide-chevron-down"
+                aria-hidden="true"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <use href="#icon-chevron-down" /></svg></span
+            ><span class="chip"
+              >Type
+              <svg
+                class="icon lucide lucide-chevron-down"
+                aria-hidden="true"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <use href="#icon-chevron-down" /></svg></span
+            ><span class="chip"
+              >Status
+              <svg
+                class="icon lucide lucide-chevron-down"
+                aria-hidden="true"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <use href="#icon-chevron-down" /></svg
+            ></span>
           </div>
         </div>
         <blockquote>
@@ -1030,8 +1339,31 @@
           rest of the page.
         </blockquote>
         <footer>
-          <a href="#compare">Compare again ↑</a
-          ><a href="/#/case-studies/ai-spot">AI Defect Reporting →</a>
+          <a href="#compare"
+            >Compare again
+            <svg
+              class="icon lucide lucide-arrow-up"
+              aria-hidden="true"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <use href="#icon-arrow-up" /></svg></a
+          ><a href="/#/case-studies/ai-spot"
+            >AI Defect Reporting
+            <svg
+              class="icon lucide lucide-arrow-right"
+              aria-hidden="true"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <use href="#icon-arrow-right" /></svg
+          ></a>
         </footer>
       </section>
     </main>
@@ -1143,7 +1475,11 @@
           if (!choice) return;
           const chip = document.createElement("button");
           chip.type = "button";
-          chip.textContent = fields[i].options[choice].text + " ×";
+          chip.textContent = fields[i].options[choice].text;
+          chip.insertAdjacentHTML(
+            "beforeend",
+            " <svg class='icon lucide lucide-x' aria-hidden='true' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><use href='#icon-x'/></svg>",
+          );
           chip.setAttribute(
             "aria-label",
             "Remove " + fields[i].options[choice].text,
@@ -1186,26 +1522,28 @@
         mode = i;
         $("caption").textContent = captions[i];
         $("reason").textContent = reasons[i];
-        $("download").textContent =
-          i === 2 ? "More •••" : "↓ Download statement";
+        $("download").innerHTML =
+          i === 2
+            ? 'More <svg class="icon lucide lucide-ellipsis" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="#icon-ellipsis"/></svg>'
+            : "<svg class='icon lucide lucide-download' aria-hidden='true' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><use href='#icon-download'/></svg> Download statement";
         $("download").className = i === 2 ? "highlight" : "";
         $("preview").hidden = i === 3;
         $("preview").innerHTML =
-          '<small>Static preview</small><div class="sample"><span class="chipish">⌕ Search transactions</span><span class="chipish highlight">Last 30 days ⌄</span>' +
+          '<small>Static preview</small><div class="sample"><span class="chipish"><svg class="icon lucide lucide-search" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="#icon-search"/></svg> Search transactions</span><span class="chipish highlight">Last 30 days <svg class="icon lucide lucide-chevron-down" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="#icon-chevron-down"/></svg></span>' +
           (i === 1
-            ? '<span class="chipish highlight">Start – End ⌄</span>'
+            ? '<span class="chipish highlight">Start – End <svg class="icon lucide lucide-chevron-down" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="#icon-chevron-down"/></svg></span>'
             : "") +
           (i
-            ? '<span class="chipish">Type ⌄</span><span class="chipish">Status ⌄</span>'
+            ? '<span class="chipish">Type <svg class="icon lucide lucide-chevron-down" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="#icon-chevron-down"/></svg></span><span class="chipish">Status <svg class="icon lucide lucide-chevron-down" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="#icon-chevron-down"/></svg></span>'
             : "") +
           "</div>";
         $("filters").hidden = i !== 3;
         $("fields").classList.add("highlight");
         $("open").classList.add("highlight");
-        $("next").textContent = [
-          "Next draft →",
-          "Next draft →",
-          "Try filters →",
+        $("next").innerHTML = [
+          "Next draft <svg class='icon lucide lucide-arrow-right' aria-hidden='true' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><use href='#icon-arrow-right'/></svg>",
+          "Next draft <svg class='icon lucide lucide-arrow-right' aria-hidden='true' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><use href='#icon-arrow-right'/></svg>",
+          "Try filters <svg class='icon lucide lucide-arrow-right' aria-hidden='true' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><use href='#icon-arrow-right'/></svg>",
           "View original",
         ][i];
         sync();
@@ -1242,7 +1580,7 @@
           '<b>Everyday account</b><div class="sample">' +
           [
             "Last 30 days",
-            'Date ⌄ &nbsp; Type ⌄ &nbsp; Status ⌄ &nbsp; <span class="primary">Apply filters</span>',
+            'Date <svg class="icon lucide lucide-chevron-down" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="#icon-chevron-down"/></svg> &nbsp; Type <svg class="icon lucide lucide-chevron-down" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="#icon-chevron-down"/></svg> &nbsp; Status <svg class="icon lucide lucide-chevron-down" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="#icon-chevron-down"/></svg> &nbsp; <span class="primary">Apply filters</span>',
             "1–7 Jun · Card payment · Pending",
             "Deposit · Pending",
           ][i] +
@@ -1283,9 +1621,9 @@
       let fixed = false;
       function audit() {
         $("audit").innerHTML =
-          '<div class="bank"><div class="bankhead">Everyday account<span>More •••</span></div>' +
+          '<div class="bank"><div class="bankhead">Everyday account<span>More <svg class="icon lucide lucide-ellipsis" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="#icon-ellipsis"/></svg></span></div>' +
           (fixed
-            ? '<span class="chip">Last 30 days ⌄</span>'
+            ? '<span class="chip">Last 30 days <svg class="icon lucide lucide-chevron-down" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="#icon-chevron-down"/></svg></span>'
             : '<span class="chipish">Custom dates</span>') +
           '<div class="sample" style="gap:' +
           (fixed ? 16 : 13) +
@@ -1293,7 +1631,7 @@
           (fixed ? "" : "primary") +
           '">Clear all</span><span class="primary">Apply filters</span></div></div>' +
           (fixed
-            ? "✓ One primary action · Standard date picker · 16 px spacing token. The statement action is still hidden under More."
+            ? "<svg class='icon lucide lucide-check' aria-hidden='true' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><use href='#icon-check'/></svg> One primary action · Standard date picker · 16 px spacing token. The statement action is still hidden under More."
             : "Two primary actions · Custom date field · Hardcoded 13 px gap.");
         $("correct").textContent = fixed
           ? "Undo corrections"
